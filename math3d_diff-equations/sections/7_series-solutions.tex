@@ -1,0 +1,172 @@
+\subsection{Power Series Methods}
+
+\begin{definition}{Power series}{power-series}
+  A power series centered at $x=c$ is an expression
+  \[
+    \sum_{n=0}^\infty a_n(x-c)^n=a_0+a_1(x-c)+a_2(x-c)^2+\cdots.
+  \]
+  The $a_n$ are the coefficients. For radius of convergence $R$, the open interval of convergence is $\abs{x-c}<R$.
+\end{definition}
+
+\begin{example}
+  $\sum_{n=0}^\infty x^n$ converges for $x\in(-1,1)$. Know:
+  \[\frac1{1-x}=\sum_{n=0}^\infty x^n.\]
+\end{example}
+
+\begin{example}
+  If $f(x)=\sum_{n=0}^\infty a_n(x-c)^n$ near $c$, this is the Taylor series of $f$ at $x=c$:
+  \[a_n=\frac{f^{(n)}(c)}{n!}.\]
+\end{example}
+
+Can differentiate term by term within the open interval of convergence.
+\begin{example}
+  \begin{align*}
+    \frac{d}{dx}(1-x)^{-1}
+     & =\frac{d}{dx}\sum_{n=0}^\infty x^n
+    =\sum_{n=0}^\infty\frac{d}{dx}x^n     \\
+     & =\sum_{n=1}^\infty nx^{n-1}
+    =\sum_{m=0}^\infty(m+1)x^m.
+  \end{align*}
+\end{example}
+
+Memorize:
+\begin{align*}
+  \sin x & =\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}x^{2n+1}, \\
+  \cos x & =\sum_{n=0}^\infty\frac{(-1)^n}{(2n)!}x^{2n},     \\
+  e^x    & =\sum_{n=0}^\infty\frac{x^n}{n!}.
+\end{align*}
+
+\subsection{Power Series Solutions of Linear Second-Order ODEs}
+
+\begin{example}
+  Solve $y''+4y=0$. Try $y(x)=\sum_{n=0}^\infty a_nx^n$.
+  \begin{align*}
+    y''    & =\sum_{n=0}^\infty\frac{d^2}{dx^2}(a_nx^n)
+    =\sum_{n=2}^\infty a_nn(n-1)x^{n-2}.
+    \intertext{Shift the index to match $y$.}
+    y''    & =\sum_{n=0}^\infty a_{n+2}(n+2)(n+1)x^n,                   \\
+    y''+4y & =\sum_{n=0}^\infty\bigl(a_{n+2}(n+2)(n+1)+4a_n\bigr)x^n=0.
+  \end{align*}
+  $\forall n\ge0$, have
+  \[
+    a_{n+2}(n+2)(n+1)+4a_n=0,\qquad
+    a_{n+2}=\frac{-4}{(n+2)(n+1)}a_n.
+  \]
+  \[
+    a_{2m}=\frac{-4}{(2m)(2m-1)}a_{2m-2}=\frac{(-4)^m}{(2m)!}a_0.
+  \]
+  Similarly,
+  \[
+    a_{2m+1}=\frac{-4}{(2m+1)2m}a_{2m-1}=\frac{(-4)^m}{(2m+1)!}a_1.
+  \]
+  General solution:
+  \[
+    y(x)=a_0\sum_{m=0}^\infty\frac{(-4)^m}{(2m)!}x^{2m}
+    +a_1\sum_{m=0}^\infty\frac{(-4)^m}{(2m+1)!}x^{2m+1}.
+  \]
+  Observe:
+  \[
+    \sin 2x=\sum_{n=0}^\infty\frac{(-1)^n2^{2n+1}}{(2n+1)!}x^{2n+1}
+    =\sum_{n=0}^\infty\frac{(-1)^n4^n\,2}{(2n+1)!}x^{2n+1}.
+  \]
+  \[y(x)=a_0\cos 2x+\frac{a_1}2\sin 2x.\]
+\end{example}
+
+\begin{example}
+  $y''+(x+1)y=0$.
+  \begin{align*}
+    \sum_{n=2}^\infty a_nn(n-1)x^{n-2}+(x+1)\sum_{n=0}^\infty a_nx^n       & =0, \\
+    \sum_{n=1}^\infty\bigl[a_{n+2}(n+2)(n+1)+a_{n-1}+a_n\bigr]x^n+a_0+2a_2 & =0.
+  \end{align*}
+\end{example}
+
+\subsection{Frobenius Series Solutions}
+
+\begin{definition}{Regular singular point}{regular-singular-point}
+  Consider $x^2y''+xp(x)y'+q(x)y=0$, where $p,q$ are analytic at $0$.
+  \[
+    y''+\frac{p(x)}x y'+\frac{q(x)}{x^2}y=0.
+  \]
+  We say $x=0$ is a regular singular point of this ODE if at least one of
+  $p(x)/x$, $q(x)/x^2$ has no power series at $0$.
+\end{definition}
+
+\begin{example}[Bessel's equation]
+  \[
+    x^2y''+xy'+(x^2-\alpha^2)y=0\qquad(\alpha\text{ constant}).
+  \]
+  \[
+    y''+\frac1x y'+\frac{x^2-\alpha^2}{x^2}y=0.
+  \]
+  $p(x)=1$, $q(x)=x^2-\alpha^2$ are analytic (polynomials).
+  Certainly $p(x)/x=1/x$ is nonanalytic at $0$, so $x=0$ is regular singular.
+
+  Let $\alpha=0$. Let $y(x)=\sum_{n=0}^\infty a_nx^n$.
+  \begin{align*}
+    xy         & =\sum_{n=0}^\infty a_nx^{n+1}=\sum_{n=1}^\infty a_{n-1}x^n,             \\
+    y'         & =\sum_{n=1}^\infty a_nnx^{n-1}=\sum_{n=0}^\infty a_{n+1}(n+1)x^n,       \\
+    xy''       & =\sum_{n=2}^\infty a_nn(n-1)x^{n-1}=\sum_{n=1}^\infty a_{n+1}(n+1)nx^n, \\
+    xy''+y'+xy & =a_1x^0+\sum_{n=1}^\infty\bigl(a_{n+1}(n+1)^2+a_{n-1}\bigr)x^n\equiv0   \\
+               & \iff
+    \begin{cases}
+      a_1=0, \\a_{n+1}(n+1)^2+a_{n-1}=0,\quad n\ge1.
+    \end{cases}
+  \end{align*}
+  $a_{2n+1}=0$: all odd coefficients are zero.
+  \[
+    a_{2n}=\frac{(-1)^n}{(2^n n!)^2}a_0.
+  \]
+  With $a_0=1$,
+  \[
+    y(x)=\sum_{n=0}^\infty\frac{(-1)^n}{(2^n n!)^2}x^{2n}
+  \]
+  is the Bessel function $J_0(x)$. There is a second, non-power-series solution.
+\end{example}
+
+\begin{theorem}{Frobenius series solutions}{frobenius}
+  Let $x=0$ be a regular singular point of $x^2y''+xp(x)y'+q(x)y=0$.
+  Define the indicial equation
+  \[
+    r(r-1)+p_0r+q_0=0,\qquad p_0=p(0),\quad q_0=q(0).
+  \]
+  For roots $r_1,r_2$:
+  \begin{enumerate}
+    \item If $r_1-r_2$ is not an integer, there are two independent solutions
+          \[
+            y_1(x)=\sum_{n=0}^\infty a_nx^{n+r_1}=x^{r_1}\sum_{n=0}^\infty a_nx^n,\qquad
+            y_2(x)=\sum_{n=0}^\infty b_nx^{n+r_2}.
+          \]
+    \item If $r_1-r_2$ is an integer and $r_1\ne r_2$, at least one Frobenius series solution exists.
+  \end{enumerate}
+\end{theorem}
+
+\begin{example}
+  $2x^2y''-xy'+y=0$. Standard form:
+  \[
+    y''-\frac1{2x}y'+\frac1{2x^2}y=0,\qquad p(x)=-\tfrac12,\quad q(x)=\tfrac12.
+  \]
+  \[
+    r(r-1)-\tfrac12r+\tfrac12=0,\qquad r_1=1,\quad r_2=\tfrac12.
+  \]
+  \begin{enumerate}
+    \item $r_1=1$. Let $y_1=\sum_{n=0}^\infty a_nx^{n+1}$.
+          \begin{align*}
+            xy_1'     & =\sum_{n=0}^\infty a_n(n+1)x^{n+1},   \\
+            2x^2y_1'' & =\sum_{n=0}^\infty 2a_n(n+1)nx^{n+1}.
+          \end{align*}
+          \[
+            \sum_{n=0}^\infty\bigl(2(n+1)n-(n+1)+1\bigr)a_nx^{n+1}\equiv0.
+          \]
+          $n(2n+1)a_n=0$ for all $n$, so $a_1=a_2=\cdots=0$. With $a_0\ne0$,
+          \[y_1=a_0x.\]
+    \item $r_2=1/2$. Let $y_2=\sum_{n=0}^\infty a_nx^{n+1/2}$.
+          \begin{align*}
+            xy_2'     & =\sum_{n=0}^\infty a_n(n+\tfrac12)x^{n+1/2},              \\
+            2x^2y_2'' & =\sum_{n=0}^\infty 2a_n(n+\tfrac12)(n-\tfrac12)x^{n+1/2}.
+          \end{align*}
+          \[
+            \sum_{n=0}^\infty n(2n-1)a_nx^{n+1/2}\equiv0.
+          \]
+          \[y_2=a_0\sqrt{x}.\]
+  \end{enumerate}
+\end{example}
