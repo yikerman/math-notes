@@ -166,4 +166,166 @@ For $a>0$:
     X                    & =\frac{(2/s)e^{-3s}+s}{s^2+16}
     =\frac{s}{s^2+16}+2e^{-3s}\left[\frac As+\frac{Bs+C}{s^2+16}\right].
   \end{align*}
+  Solve for $A,B,C$:
+  \begin{align*}
+    X & = \frac{s}{s^2+16}+\frac{2e^{-3s}}{s(s^2+16)}                           \\
+      & = \frac{s}{s^2+16}+\frac{e^{-3s}}8\left(\frac1s-\frac{s}{s^2+16}\right) \\
+      & = \mathcal L\{\cos 4t\}+\frac{e^{-3s}}8\mathcal L\{1-\cos 4t\}.
+  \end{align*}
+  Recall, for $a>0$,
+  \begin{align*}
+    \mathcal L\{U_a(t)f(t-a)\}
+     & =\mathcal L\{U_0(t-a)f(t-a)\}                 \\
+     & =\int_a^\infty e^{-st}f(t-a)\dd t.
+    \intertext{Let $\tau=t-a$.}
+     & =\int_0^\infty e^{-(a+\tau)s}f(\tau)\dd{\tau} \\
+     & =e^{-as}\mathcal L\{f(t)\}.
+  \end{align*}
+  \begin{align*}
+    X    & =\mathcal L\{\cos 4t\}+\tfrac18\mathcal L\{U_3(t)(1-\cos(4(t-3)))\}, \\
+    x(t) & =\cos 4t+\tfrac18(1-\cos(4(t-3)))U_3(t)                              \\
+         & =
+    \begin{cases}
+      \cos 4t                               & 0\le t<3, \\
+      \cos 4t+\tfrac18-\tfrac18\cos(4(t-3)) & t\ge3.
+    \end{cases}
+  \end{align*}
+\end{example}
+
+\subsection{Convolutions}
+
+\begin{definition}{Convolution}{convolution}
+  For $f(t),g(t)$,
+  \[
+    (f*g)(t):=\int_0^t f(\tau)g(t-\tau)\dd{\tau}.
+  \]
+\end{definition}
+
+\begin{example}
+  $f(t)=e^t$, $g(t)=t$.
+  \begin{align*}
+    (f*g)(t) & =\int_0^t e^\tau(t-\tau)\dd{\tau}                                    \\
+             & =\left[e^\tau(t-\tau)\right]_{\tau=0}^t-\int_0^t e^\tau(-1)\dd{\tau} \\
+             & =e^t(t-t)-e^0(t-0)+e^t-1                                             \\
+             & =e^t-t-1.
+  \end{align*}
+\end{example}
+
+\begin{lemma}{Commutativity of convolution}{convolution-commutes}
+  \[f*g=g*f.\]
+\end{lemma}
+
+Why would we care?
+\begin{theorem}{Convolution theorem}{convolution}
+  \[\mathcal L\{f*g\}=\mathcal L\{f\}\mathcal L\{g\}.\]
+\end{theorem}
+
+\begin{example}
+  Solve $x''+4x=f(t)$, $x(0)=0=x'(0)$, for arbitrary $f(t)$ with Laplace transform $F(s)$.
+  \begin{align*}
+    s^2X-0s-0+4X & = F(s),                                          \\
+    X(s)         & =\frac{F(s)}{s^2+4}                              \\
+                 & =\mathcal L\{\tfrac12\sin 2t\}\mathcal L\{f(t)\} \\
+                 & =\mathcal L\{(\tfrac12\sin 2t)*f(t)\}.
+  \end{align*}
+  Thus $x(t)=(\tfrac12\sin 2t)*f(t)$.
+\end{example}
+
+\begin{example}
+  \[
+    \begin{cases}
+      x''+4x=1-\sin(t^2), \\x(0)=0=x'(0)
+    \end{cases}
+    \quad\Longrightarrow\quad
+    x(t)=\tfrac12\int_0^t\sin(2\tau)\bigl(1-\sin((t-\tau)^2)\bigr)\dd{\tau}.
+  \]
+\end{example}
+
+\begin{example}
+  $x'-x=t$, $x(0)=0$.
+  \begin{enumerate}
+    \item $\mathcal L\{x'-x\}=sX-x(0)-X=\mathcal L\{t\}=1/s^2$.
+          \begin{align*}
+            X & =\frac1{s^2(s-1)}=\frac As+\frac B{s^2}+\frac C{s-1} \\
+              & =\frac{As(s-1)+B(s-1)+Cs^2}{s^2(s-1)}.
+          \end{align*}
+          At $s=0$: $-B=1$.\\
+          At $s=1$: $C=1$.\\
+          Coefficient of $s^2$: $A=-1$.
+          \begin{align*}
+            X(s) & =-\frac1s-\frac1{s^2}+\frac1{s-1}, \\
+            x(t) & =-1-t+e^t.
+          \end{align*}
+    \item Convolution:
+          \begin{align*}
+            X(s) & =\mathcal L\{t\}\mathcal L\{e^t\}=\mathcal L\{t*e^t\},           \\
+            x(t) & =\int_0^t e^\tau(t-\tau)\dd{\tau}                                \\
+                 & =\left[e^\tau(t-\tau)\right]_{\tau=0}^t+\int_0^t e^\tau\dd{\tau}
+            =-t+e^t-1.
+          \end{align*}
+  \end{enumerate}
+\end{example}
+
+\begin{proof}[Proof sketch of Theorem~\ref{thm:convolution}]
+  \proofgoal{WTS:}{$\mathcal L\{f*g\}=\mathcal L\{f\}\mathcal L\{g\}$.}
+  \begin{align*}
+    \mathcal L\{f*g\}
+     & =\int_0^\infty e^{-st}\int_0^t f(\tau)g(t-\tau)\dd{\tau}\dd t.
+    \intertext{Change the order of integration.}
+     & =\int_0^\infty\int_\tau^\infty e^{-st}f(\tau)g(t-\tau)\dd t\dd{\tau}.
+    \intertext{Substitute $u=t-\tau$, so $\dd u=\dd t$. As $t$ goes from $\tau$ to $\infty$, $u$ goes from $0$ to $\infty$.}
+     & =\int_0^\infty\int_0^\infty e^{-s(u+\tau)}f(\tau)g(u)\dd u\dd{\tau}     \\
+     & =\int_0^\infty e^{-s\tau}f(\tau)\dd{\tau}\int_0^\infty e^{-su}g(u)\dd u \\
+     & =\mathcal L\{f\}\mathcal L\{g\}.\qedhere
+  \end{align*}
+\end{proof}
+
+\subsection{Dirac Deltas and Impulses}
+
+Idea: model a condensed force of $1/h$ N for $h$ seconds.
+\begin{center}
+  \begin{tikzpicture}[>=stealth]
+    \draw[->] (-1,0)--(3,0) node[right] {$t$};
+    \draw[->] (0,-.3)--(0,2);
+    \draw[thick] (0,0)--(0,1.6) node[left] {$1/h$} --(.55,1.6)--(.55,0) node[below] {$h$};
+    \draw[<-] (.28,.8)--(1.4,1.2) node[right] {Area $=1$};
+  \end{tikzpicture}
+\end{center}
+For $h\to0^+$, informally,
+\[
+  f_h(t)\to
+  \begin{cases}
+    \infty & t=0, \\0 & t\ne0.
+  \end{cases}
+\]
+
+\begin{definition}{Dirac delta}{dirac-delta}
+  The Dirac delta $\delta_a(t)$ (not an ordinary function) satisfies
+  \[
+    \int_I\delta_a(t)f(t)\dd t
+    =
+    \begin{cases}
+      f(a) & a\in I, \\0&\text{otherwise}.
+    \end{cases}
+  \]
+\end{definition}
+
+\begin{example}
+  \[
+    \begin{cases}
+      x''+4x=\delta_1(t), \\x(0)=1,\quad x'(0)=0.
+    \end{cases}
+  \]
+  Oscillating spring: at $1$ s, momentum suddenly increases by $1\,\mathrm{N\,s}$.
+  \begin{align*}
+    s^2X-sx(0)-x'(0)+4X
+     & =\mathcal L\{\delta_1(t)\}                     \\
+     & =\int_0^\infty \delta_1(t)e^{-st}\dd t=e^{-s}.
+  \end{align*}
+  $\delta_1(t)$ is meaningful under the integral.
+  \begin{align*}
+    X    & =\frac{e^{-s}+s}{s^2+4}
+    =\mathcal L\{\cos 2t\}+e^{-s}\mathcal L\{\tfrac12\sin 2t\}, \\
+    x(t) & =\cos 2t+\tfrac12 U_1(t)\sin(2(t-1)).
+  \end{align*}
 \end{example}
