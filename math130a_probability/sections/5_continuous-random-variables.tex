@@ -1,4 +1,4 @@
-\subsection{Density}
+\subsection{Density and the Cumulative Distribution Function}
 
 \begin{definition}{Continuous Random Variable}{continuous-random-variable}
   $X$ is a continuous random variable if $\exists$ nonnegative $f$ (density of $X$)
@@ -11,11 +11,105 @@
 \[
   1=P(-\infty<X<\infty)=\int_{-\infty}^{\infty}f(x)\dd{x}.
 \]
+By Definition~\ref{def:cumulative-distribution-function},
 \[
-  F(x)=P(X\le x)=\int_{-\infty}^x f(y)\dd{y}.
+  F(x)=P(X\le x)=\int_{-\infty}^x f(y)\dd{y},\qquad \lim_{x\to-\infty}F(x)=0,\quad \lim_{x\to\infty}F(x)=1.
 \]
 
-\subsection{Continuous Distributions}
+For a continuous random variable,
+\[
+  0\le P(X=a)\le\int_{a-\varepsilon}^{a+\varepsilon}f(t)\dd{t}
+  \longrightarrow0\qquad(\varepsilon\to0).
+\]
+
+\[
+  P(X<a)=P(X\le a)
+\]
+by $\{X\le a\}=\underbrace{\{X<a\}\cup\{X=a\}}_{\text{disjoint}}$.
+
+\subsection{Expectation and Variance}
+
+\begin{definition}{Expectation of a Continuous Random Variable}{continuous-expectation}
+  For $X$ with density $f$ and $\int_{-\infty}^{\infty}|x|f(x)\dd{x}<\infty$,
+  \[
+    E[X]=\int_{-\infty}^{\infty}xf(x)\dd{x}.
+  \]
+\end{definition}
+
+For $E[|g(X)|]<\infty$,
+\[
+  E[g(X)]=\int_{-\infty}^\infty g(x)f(x)\dd{x}.
+\]
+Let $\mu=E[X]$. Taking $g(x)=(x-\mu)^2$ in Definition~\ref{def:variance} gives
+\[
+  \operatorname{Var}(X)=E[(X-\mu)^2]=\int_{-\infty}^\infty (x-\mu)^2f(x)\dd{x}.
+\]
+
+\newpage
+\subsection{Uniform Distribution}
+
+\begin{definition}{Uniform Distribution}{continuous-uniform-distribution}
+  $X$ uniformly distributed on the interval $(a,b)$, $a<b$:
+  \[
+    f(x)=
+    \begin{cases}
+      \dfrac1{b-a}, & a<x<b,            \\
+      0,            & \text{otherwise}.
+    \end{cases}
+  \]
+\end{definition}
+
+\begin{center}
+  \begin{tikzpicture}[x=1.2cm,y=1.6cm]
+    \draw[->] (-1.6,0)--(3.2,0) node[right] {$x$};
+    \draw[->] (0,-.2)--(0,1.4) node[above] {$f$};
+    \draw[dashed] (-1,0)--(-1,1) (2.5,0)--(2.5,1);
+    \draw[blue,thick] (-1,1)--(2.5,1);
+    \draw[blue,thick] (-1.5,0)--(-1,0) (2.5,0)--(3,0);
+    \foreach \x in {-1,2.5} {
+      \draw[blue,fill=white] (\x,1) circle[radius=1.5pt];
+      \fill[blue] (\x,0) circle[radius=1.5pt];
+    }
+    \node[below] at (-1,0) {$a$};
+    \node[below] at (2.5,0) {$b$};
+    \node[right] at (2.5,1) {$\dfrac1{b-a}$};
+  \end{tikzpicture}
+  \qquad
+  \begin{tikzpicture}[x=.9cm,y=1.6cm]
+    \draw[->] (-1.6,0)--(3.4,0) node[right] {$x$};
+    \draw[->] (0,-.2)--(0,1.4) node[above] {$F$};
+    \draw[dashed] (0,1)--(2.5,1)--(2.5,0);
+    \draw[blue,thick] (-1.5,0)--(-1,0)--(2.5,1)--(3.2,1);
+    \node[below] at (-1,0) {$a$};
+    \node[below] at (2.5,0) {$b$};
+    \node[left] at (0,1) {$1$};
+  \end{tikzpicture}
+\end{center}
+
+For $a<c<d<b$,
+\[
+  P(c<X<d)=\int_c^d f(x)\dd{x}=\frac{d-c}{b-a}.
+\]
+
+The CDF is
+\[
+  F(x)=
+  \begin{cases}
+    0,           & x\le a, \\
+    (x-a)/(b-a), & a<x<b,  \\
+    1,           & x\ge b.
+  \end{cases}
+\]
+
+\begin{example}[Uniform Expectation]
+  For $X\sim\operatorname{Uni}(a,b)$,
+  \[
+    E[X]=\int_a^b xf(x)\dd{x}
+    =\frac1{b-a}\int_a^b x\dd{x}=\frac{b+a}2.
+  \]
+\end{example}
+
+\subsection{Exponential Distribution}
 
 \begin{definition}{Exponential Distribution}{exponential-distribution}
   Exponential distribution with parameter $\lambda>0$:
@@ -51,44 +145,35 @@ For $t\ge0$,
   P(X>t)=\int_t^{\infty}\lambda e^{-\lambda s}\dd{s}
   =\int_{\lambda t}^{\infty}e^{-u}\dd{u}=e^{-\lambda t}.
 \]
-For a continuous random variable,
-\[
-  0\le P(X=a)\le\int_{a-\varepsilon}^{a+\varepsilon}f(t)\dd{t}
-  \longrightarrow0\qquad(\varepsilon\to0).
-\]
 
-\begin{definition}{Uniform Distribution}{continuous-uniform-distribution}
-  $X$ uniformly distributed on the interval $(a,b)$, $a<b$:
+\begin{example}[Exponential Expectation]
+  For $X\sim\operatorname{Exp}(\lambda)$,
   \[
-    f(x)=
-    \begin{cases}
-      \dfrac1{b-a}, & a<x<b,            \\
-      0,            & \text{otherwise}.
-    \end{cases}
+    E[X]=\int_0^{\infty}x\lambda e^{-\lambda x}\dd{x}.
   \]
-\end{definition}
+  $u=\lambda x$, $\mathrm{d}u=\lambda\,\mathrm{d}x$:
+  \begin{align*}
+    E[X] & =\frac1\lambda\int_0^{\infty}ue^{-u}\dd{u}           \\
+         & =\frac1\lambda\left(\left[-ue^{-u}\right]_0^{\infty}
+    +\int_0^{\infty}e^{-u}\dd{u}\right)=\frac1\lambda.
+  \end{align*}
+\end{example}
 
-\begin{center}
-  \begin{tikzpicture}[x=1.2cm,y=1.6cm]
-    \draw[->] (-1.6,0)--(3.2,0) node[right] {$x$};
-    \draw[->] (0,-.2)--(0,1.4) node[above] {$f$};
-    \draw[dashed] (-1,0)--(-1,1) (2.5,0)--(2.5,1);
-    \draw[blue,thick] (-1,1)--(2.5,1);
-    \draw[blue,thick] (-1.5,0)--(-1,0) (2.5,0)--(3,0);
-    \foreach \x in {-1,2.5} {
-      \draw[blue,fill=white] (\x,1) circle[radius=1.5pt];
-      \fill[blue] (\x,0) circle[radius=1.5pt];
-    }
-    \node[below] at (-1,0) {$a$};
-    \node[below] at (2.5,0) {$b$};
-    \node[right] at (2.5,1) {$\dfrac1{b-a}$};
-  \end{tikzpicture}
-\end{center}
+The variance is $\operatorname{Var}(X)=1/\lambda^2$.
 
-For $a<c<d<b$,
-\[
-  P(c<X<d)=\int_c^d f(x)\dd{x}=\frac{d-c}{b-a}.
-\]
+\begin{example}[Waiting for a Bus]
+  Let $X\sim\operatorname{Exp}(\lambda)$ be the waiting time. After waiting $s$,
+  the probability of waiting at least another $t$ is, for $s,t\ge0$,
+  \begin{align*}
+    P(X>s+t\mid X>s)
+     & =\frac{P(\{X>s+t\}\cap\{X>s\})}{P(X>s)}
+    =\frac{P(X>s+t)}{P(X>s)}                                            \\
+     & =\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t).
+  \end{align*}
+  This is the memoryless property.
+\end{example}
+
+\subsection{Normal Distribution}
 
 \begin{definition}{Normal Distribution}{normal-distribution}
   $X$ normal random variable with parameters: mean $\mu$, variance $\sigma^2>0$.
@@ -112,40 +197,36 @@ Symmetrical:
   P(X>\mu)=P(X<\mu)=\frac12.
 \]
 
-\[
-  P(X<a)=P(X\le a)
-\]
-by $\{X\le a\}=\underbrace{\{X<a\}\cup\{X=a\}}_{\text{disjoint}}$.
+\subsubsection{The Gaussian Integral}
 
-\subsection{Expectation}
-
-\begin{definition}{Expectation of a Continuous Random Variable}{continuous-expectation}
-  For $X$ with density $f$ and $\int_{-\infty}^{\infty}|x|f(x)\dd{x}<\infty$,
-  \[
-    E[X]=\int_{-\infty}^{\infty}xf(x)\dd{x}.
-  \]
-\end{definition}
-
-\begin{example}[Uniform Expectation]
-  For $X\sim\operatorname{Uni}(a,b)$,
-  \[
-    E[X]=\int_a^b xf(x)\dd{x}
-    =\frac1{b-a}\int_a^b x\dd{x}=\frac{b+a}2.
-  \]
-\end{example}
-
-\begin{example}[Exponential Expectation]
-  For $X\sim\operatorname{Exp}(\lambda)$,
-  \[
-    E[X]=\int_0^{\infty}x\lambda e^{-\lambda x}\dd{x}.
-  \]
-  $u=\lambda x$, $\mathrm{d}u=\lambda\,\mathrm{d}x$:
+\begin{proof}[Normalization]
+  \proofheadingbreak
+  \proofgoal{WTS:}{$\displaystyle
+      \frac{1}{\sqrt{2\pi\sigma^2}}\int_{-\infty}^\infty
+      e^{-(y-\mu)^2/(2\sigma^2)}\dd{y}=1$.}
+  Set $x=(y-\mu)/\sigma$. By symmetry, the integral of $e^{-x^2/2}$ over
+  $\R$ is twice $I=\int_0^\infty e^{-x^2/2}\dd{x}$.
+  \proofgoal{ETS:}{$I=\sqrt{\pi/2}$ by the substitution and symmetry.}
+  Equivalently, since $I>0$, $I^2=\pi/2$. Change to polar coordinates in the first quadrant.
+  \begin{center}
+    \begin{tikzpicture}[scale=.87]
+      \fill[blue!8] (0,0)--(1.8,0) arc (0:90:1.8)--cycle;
+      \foreach \r in {.6,1.2,1.8} {\draw[blue!50] (\r,0) arc (0:90:\r);}
+      \draw[->] (-.25,0)--(2.2,0) node[right] {$x$};
+      \draw[->] (0,-.2)--(0,2.1) node[above] {$y$};
+      \draw[->] (0,0)--(35:1.8) node[midway,above] {$r$};
+      \draw (.55,0) arc (0:35:.55) node[right] {$\theta$};
+    \end{tikzpicture}
+  \end{center}
   \begin{align*}
-    E[X] & =\frac1\lambda\int_0^{\infty}ue^{-u}\dd{u}           \\
-         & =\frac1\lambda\left(\left[-ue^{-u}\right]_0^{\infty}
-    +\int_0^{\infty}e^{-u}\dd{u}\right)=\frac1\lambda.
+    I^2 & =\int_0^\infty e^{-x^2/2}\dd{x}\int_0^\infty e^{-y^2/2}\dd{y}
+    =\int_0^\infty\!\int_0^\infty e^{-(x^2+y^2)/2}\dd{x}\dd{y}          \\
+        & =\int_0^{\pi/2}\!\int_0^\infty e^{-r^2/2}r\dd{r}\dd{\theta}
+    =\frac\pi2\left[-e^{-r^2/2}\right]_0^\infty=\frac\pi2.\qedhere
   \end{align*}
-\end{example}
+\end{proof}
+
+\subsubsection{Mean, Variance, and Higher Moments}
 
 \begin{example}[Normal Expectation]
   For $\mathcal{N}(\mu,\sigma^2)$:
@@ -175,3 +256,363 @@ by $\{X\le a\}=\underbrace{\{X<a\}\cup\{X=a\}}_{\text{disjoint}}$.
          & =\mu P(X\in(-\infty,\infty))=\mu.
   \end{align*}
 \end{example}
+
+For $X\sim\mathcal N(\mu,\sigma^2)$, set $y=x-\mu$ and $z=y/\sigma$.
+Integrating by parts gives
+\begin{align*}
+  \operatorname{Var}(X)
+   & =\frac{1}{\sqrt{2\pi\sigma^2}}\int_{-\infty}^\infty
+  (x-\mu)^2 e^{-(x-\mu)^2/(2\sigma^2)}\dd{x}
+  =\frac{\sigma^2}{\sqrt{2\pi}}\int_{-\infty}^\infty z^2e^{-z^2/2}\dd{z} \\
+   & =\frac{\sigma^2}{\sqrt{2\pi}}\left(
+  \left[-ze^{-z^2/2}\right]_{-\infty}^\infty
+  +\int_{-\infty}^\infty e^{-z^2/2}\dd{z}\right)=\sigma^2.
+\end{align*}
+
+For $Z\sim\mathcal N(0,1)$, $E[Z]=0$ and $E[Z^2]=\operatorname{Var}(Z)=1$.
+For $n\ge1$ an integer, symmetry gives
+\[
+  E[Z^{2n-1}]=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty
+  z^{2n-1}e^{-z^2/2}\dd{z}=0.
+\]
+For even moments, integrate by parts with $u=z^{2n-1}$ and $\mathrm{d}v=ze^{-z^2/2}\dd{z}$:
+\begin{align*}
+  E[Z^{2n}] & =\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty z^{2n}e^{-z^2/2}\dd{z}      \\
+            & =\frac1{\sqrt{2\pi}}\left[-z^{2n-1}e^{-z^2/2}\right]_{-\infty}^\infty
+  +\frac{2n-1}{\sqrt{2\pi}}\int_{-\infty}^\infty z^{2n-2}e^{-z^2/2}\dd{z}           \\
+            & =(2n-1)E[Z^{2n-2}].
+\end{align*}
+
+\subsection{Functions of a Continuous Random Variable}
+
+\begin{theorem}{Density of a Monotone Transformation}{monotone-density}
+  Let $X$ have density $f_X$ on an interval $I$. Suppose $g$ is strictly
+  monotone and continuously differentiable with $g'\ne0$ in the interior of $I$.
+  Then $Y=g(X)$ has density
+  \[
+    f_Y(y)=
+    \begin{cases}
+      f_X(g^{-1}(y))\left|\dfrac{\mathrm d}{\mathrm dy}g^{-1}(y)\right|,
+         & y\text{ in the interior of }g(I), \\
+      0, & \text{otherwise}.
+    \end{cases}
+  \]
+\end{theorem}
+
+\begin{proof}
+  \proofheadingbreak
+  \proofgoal{WTS:}{Differentiating $F_Y(y)=P(g(X)\le y)$ gives the stated density.}
+  Fix $y$ in the interior of $g(I)$.
+  \begin{enumerate}[label=Case \arabic*., proofparts]
+    \item $g$ is increasing. Then
+          $F_Y(y)=P(X\le g^{-1}(y))=F_X(g^{-1}(y))$.
+    \item $g$ is decreasing. Then
+          $F_Y(y)=P(X\ge g^{-1}(y))=1-F_X(g^{-1}(y))$.
+  \end{enumerate}
+  Differentiating gives $f_X(g^{-1}(y))|(g^{-1})'(y)|$ almost everywhere.
+  On either side of $g(I)$ the CDF is constant.
+\end{proof}
+
+\begin{example}[A Power]
+  Let $Y=X^n$ for a positive integer $n$. On the positive half-line, $g(x)=x^n$ is increasing.
+  Suppose $X>0$.
+  Then $g^{-1}(y)=y^{1/n}$ and $(g^{-1})'(y)=\frac1n y^{1/n-1}$. Thus
+  \[
+    f_Y(y)=f_X(y^{1/n})\frac1n y^{1/n-1},\qquad y>0.
+  \]
+\end{example}
+
+\begin{example}[Exponentiating an Exponential Random Variable]
+  Let $X\sim\operatorname{Exp}(\lambda)$ and $Y=ae^X$, $a>0$.
+  For $y>a$, $g^{-1}(y)=\ln(y/a)=\ln y-\ln a$ and $(g^{-1})'(y)=1/y$. Thus
+  \[
+    f_Y(y)=
+    \begin{cases}
+      \lambda e^{-\lambda\ln(y/a)}\dfrac1y
+      =\dfrac{\lambda a^\lambda}{y^{\lambda+1}}, & y>a,    \\
+      0,                                         & y\le a.
+    \end{cases}
+  \]
+  \[
+    E[Y]=\int_a^\infty y f_Y(y)\dd{y}
+    =\lambda a^\lambda\int_a^\infty y^{-\lambda}\dd{y}
+    =
+    \begin{cases}
+      a\lambda/(\lambda-1), & \lambda>1,     \\
+      \infty,               & 0<\lambda\le1.
+    \end{cases}
+  \]
+\end{example}
+
+\begin{example}[Lognormal Distribution]
+  Let $X\sim\mathcal N(\mu,\sigma^2)$ and $Y=e^X$. Then $\ln Y$ is normal.
+  For $y>0$, $g^{-1}(y)=\ln y$, so
+  \[
+    f_Y(y)=
+    \begin{cases}
+      \dfrac{1}{y\sqrt{2\pi\sigma^2}}\,
+      e^{-(\ln y-\mu)^2/(2\sigma^2)}, & y>0,   \\
+      0,                              & y\le0.
+    \end{cases}
+  \]
+\end{example}
+
+\subsection{Standardizing a Normal Random Variable}
+
+For $X\sim\mathcal N(\mu,\sigma^2)$, what is the distribution of $Y=aX+b$?
+For $a>0$,
+\[
+  F_Y(y)=P\!\left(X\le\frac{y-b}{a}\right)
+  =\frac1{\sqrt{2\pi\sigma^2}}\int_{-\infty}^{(y-b)/a}
+  e^{-(x-\mu)^2/(2\sigma^2)}\dd{x}.
+\]
+Recall $\frac{\mathrm d}{\mathrm dy}\int_0^{h(y)}f(x)\dd{x}=f(h(y))h'(y)$
+for continuous $f$. By Theorem~\ref{thm:monotone-density}, for either sign of $a\ne0$,
+\[
+  f_Y(y)=f_X\!\left(\frac{y-b}{a}\right)\frac1{|a|}
+  =\frac{1}{\sqrt{2\pi a^2\sigma^2}}e^{-(y-(a\mu+b))^2/(2a^2\sigma^2)}.
+\]
+Thus $aX+b\sim\mathcal N(a\mu+b,a^2\sigma^2)$. In particular,
+\[
+  Z=\frac1\sigma X-\frac\mu\sigma=\frac{X-\mu}{\sigma}\sim\mathcal N(0,1).
+\]
+
+\begin{definition}{Standard Normal CDF}{standard-normal-cdf}
+  For $Z\sim\mathcal N(0,1)$,
+  \[
+    \Phi(z)=P(Z\le z)=\frac1{\sqrt{2\pi}}\int_{-\infty}^z e^{-y^2/2}\dd{y}.
+  \]
+\end{definition}
+
+Use a $z$-table. By symmetry,
+\[
+  P(Z<-1)=P(Z>1)=1-P(Z<1)=1-\Phi(1)\approx1-0.8413=0.1587.
+\]
+
+\begin{example}[Standardization]
+  For $X\sim\mathcal N(2,25)$, find $P(X\le7)$.
+  Want $Z=aX+b\sim\mathcal N(0,1)$, so $2a+b=0$, $25a^2=1$.
+  Take $a=1/5$, $b=-2/5$. Then
+  \[
+    P(X\le7)=P\!\left(\tfrac15 X-\tfrac25\le\tfrac75-\tfrac25\right)
+    =P(Z\le1)=\Phi(1)\approx0.84134.
+  \]
+\end{example}
+
+For general $X\sim\mathcal N(\mu,\sigma^2)$,
+\begin{align*}
+  P(|X-\mu|<\sigma)
+                     & =P\!\left(\left|\frac{X-\mu}{\sigma}\right|<1\right)
+  =P(|Z|<1)=2\Phi(1)-1\approx0.6827,                                        \\
+  P(|X-\mu|<2\sigma) & =P(|Z|<2)=2\Phi(2)-1\approx0.9545.
+\end{align*}
+\begin{center}
+  \begin{tikzpicture}[x=.85cm,y=1.6cm]
+    \fill[blue!12] (-2,0)--plot[domain=-2:2,samples=55] (\x,{exp(-\x*\x/2)})--(2,0)--cycle;
+    \fill[blue!30] (-1,0)--plot[domain=-1:1,samples=45] (\x,{exp(-\x*\x/2)})--(1,0)--cycle;
+    \draw[->] (-3.4,0)--(3.5,0) node[right] {$z$};
+    \draw[blue,thick,domain=-3.2:3.2,samples=80] plot (\x,{exp(-\x*\x/2)});
+    \foreach \x in {-2,-1,0,1,2}
+      \draw (\x,0)--(\x,-.05) node[below] {$\x$};
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Normal Approximation to the Binomial}
+
+\begin{theorem}{De Moivre--Laplace Central Limit Theorem}{de-moivre-laplace}
+  Let $S_n\sim\operatorname{Bi}(n,p)$ with $0<p<1$ fixed.
+  Then $E[S_n]=np$, $\operatorname{Var}(S_n)=np(1-p)$, and for $a<b$,
+  \[
+    \lim_{n\to\infty}P\!\left(a\le\frac{S_n-np}{\sqrt{np(1-p)}}\le b\right)
+    =\frac1{\sqrt{2\pi}}\int_a^b e^{-x^2/2}\dd{x}=\Phi(b)-\Phi(a).
+  \]
+\end{theorem}
+
+\begin{example}[Fair Coin]
+  Toss a fair coin $10^4$ times. Approximate the probability of more than $5500$ heads.
+  Let $S_n$ be the number of heads in $n$ tosses. By Theorem~\ref{thm:de-moivre-laplace},
+  \[
+    P(S_{10^4}>5500)
+    =P\!\left(\frac{S_{10^4}-5000}{50}>\frac{5500-5000}{50}\right)
+    \approx 1-\Phi(10).
+  \]
+\end{example}
+
+\begin{example}[Smoking Ban]
+  Suppose $52\%$ of the population of NYC favor a ban on smoking. For a random
+  sample of $n$ people, what is the approximate probability that at least half favor the ban?
+  Model the count by $S\sim\operatorname{Bi}(n,0.52)$ and approximate its
+  distribution by $\mathcal N(0.52n,0.52\cdot0.48n)$. Then
+  \[
+    P(S\ge0.5n)=P\!\left(\frac{S-0.52n}{\sqrt{0.2496n}}
+    \ge\frac{-0.02n}{\sqrt{0.2496n}}\right)
+    \approx1-\Phi\!\left(\frac{-0.02n}{\sqrt{0.2496n}}\right).
+  \]
+\end{example}
+
+\subsection{Gamma and Beta Distributions}
+
+\subsubsection{The Gamma Function and Gamma Distribution}
+
+\begin{definition}{Gamma Function}{gamma-function}
+  For $\alpha>0$,
+  \[
+    \Gamma(\alpha)=\int_0^\infty x^{\alpha-1}e^{-x}\dd{x}.
+  \]
+\end{definition}
+
+If $\alpha>1$, integrate by parts:
+\[
+  \Gamma(\alpha)=\left[-x^{\alpha-1}e^{-x}\right]_0^\infty
+  +(\alpha-1)\int_0^\infty x^{\alpha-2}e^{-x}\dd{x}
+  =(\alpha-1)\Gamma(\alpha-1).
+\]
+
+\begin{definition}{Gamma Distribution}{gamma-distribution}
+  $X$ has the gamma distribution with shape $\alpha>0$ and rate $\lambda>0$ if
+  \[
+    f_X(x)=
+    \begin{cases}
+      \dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}, & x>0,   \\
+      0,                                                                & x\le0.
+    \end{cases}
+  \]
+\end{definition}
+
+Substitute $u=\lambda x$ and use $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$:
+\begin{align*}
+  E[X]                  & =\frac{\lambda^\alpha}{\Gamma(\alpha)}
+  \int_0^\infty x^\alpha e^{-\lambda x}\dd{x}
+  =\frac{\Gamma(\alpha+1)}{\lambda\Gamma(\alpha)}=\frac{\alpha}{\lambda}, \\
+  E[X^2]                & =\frac{\lambda^\alpha}{\Gamma(\alpha)}
+  \int_0^\infty x^{\alpha+1}e^{-\lambda x}\dd{x}
+  =\frac{\alpha(\alpha+1)}{\lambda^2}
+  =\frac{\alpha^2}{\lambda^2}+\frac{\alpha}{\lambda^2},                   \\
+  \operatorname{Var}(X) & =E[X^2]-E[X]^2=\frac{\alpha}{\lambda^2}.
+\end{align*}
+
+\subsubsection{The Beta Distribution and the Beta--Gamma Identity}
+
+\begin{definition}{Beta Distribution}{beta-distribution}
+  For $a,b>0$, let $B(a,b)=\int_0^1 x^{a-1}(1-x)^{b-1}\dd{x}$.
+  The beta distribution with parameters $a,b$ has density
+  \[
+    f(x)=
+    \begin{cases}
+      \dfrac{x^{a-1}(1-x)^{b-1}}{B(a,b)}, & 0<x<1,            \\
+      0,                                  & \text{otherwise}.
+    \end{cases}
+  \]
+\end{definition}
+
+\begin{theorem}{Beta--Gamma Identity}{beta-gamma-identity}
+  For $a,b>0$, $\displaystyle B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$.
+\end{theorem}
+
+\begin{proof}
+  \proofheadingbreak
+  \proofgoal{WTS:}{$\Gamma(a)\Gamma(b)=\Gamma(a+b)B(a,b)$.}
+  By Definition~\ref{def:gamma-function},
+  \begin{align*}
+    \Gamma(a)\Gamma(b)
+     & =\int_0^\infty u^{a-1}e^{-u}\dd{u}\int_0^\infty v^{b-1}e^{-v}\dd{v} \\
+     & =\int_0^\infty\!\int_0^\infty u^{a-1}v^{b-1}e^{-(u+v)}\dd{u}\dd{v}.
+  \end{align*}
+  Let $t=u+v$, $x=u/(u+v)$. Then $u=xt$, $v=(1-x)t$,
+  with $0<x<1$, $0<t<\infty$. The Jacobian is
+  \[
+    \det
+    \begin{bmatrix}
+      \partial u/\partial x & \partial u/\partial t \\
+      \partial v/\partial x & \partial v/\partial t
+    \end{bmatrix}
+    =\det
+    \begin{bmatrix}
+      t & x \\-t&1-x
+    \end{bmatrix}
+    =t.
+  \]
+  Hence
+  \begin{align*}
+    \Gamma(a)\Gamma(b)
+     & =\int_0^1\!\int_0^\infty (xt)^{a-1}((1-x)t)^{b-1}e^{-t}t\dd{t}\dd{x} \\
+     & =\int_0^1\left(\int_0^\infty t^{a+b-1}e^{-t}\dd{t}\right)
+    x^{a-1}(1-x)^{b-1}\dd{x}=\Gamma(a+b)B(a,b).\qedhere
+  \end{align*}
+\end{proof}
+
+For $X$ with the beta distribution, Theorem~\ref{thm:beta-gamma-identity}
+and $\Gamma(a+1)=a\Gamma(a)$ give
+\begin{align*}
+  E[X]                  & =\frac1{B(a,b)}\int_0^1 x\,x^{a-1}(1-x)^{b-1}\dd{x}
+  =\frac{B(a+1,b)}{B(a,b)}=\frac{a}{a+b},                                     \\
+  \operatorname{Var}(X) & =E[X^2]-E[X]^2
+  =\frac{B(a+2,b)}{B(a,b)}-\left(\frac{a}{a+b}\right)^2
+  =\frac{ab}{(a+b)^2(a+b+1)}.
+\end{align*}
+
+\subsection{Poisson Processes and Arrival Times}
+
+\begin{definition}{Poisson Process}{poisson-process}
+  A Poisson process of rate $\lambda>0$ is a counting process $N(t)$, $t\ge0$,
+  with $N(0)=0$. It counts the events up to time $t$. Assume
+  \begin{enumerate}
+    \item The probability of exactly one event in an interval of length $h$ is
+          $\lambda h+o(h)$, where $o(h)/h\to0$ as $h\downarrow0$.
+    \item The probability of two or more events in an interval of length $h$ is $o(h)$.
+    \item Counts in disjoint intervals are independent: for disjoint $I_1,\ldots,I_n$
+          and nonnegative integers $j_1,\ldots,j_n$, the events
+          $E_\ell=\{\text{exactly }j_\ell\text{ events occur in }I_\ell\}$ are independent.
+  \end{enumerate}
+  The interval probabilities depend only on the length.
+\end{definition}
+
+Let $T_k$ be the time of the $k$th event.
+\begin{center}
+  \begin{tikzpicture}[x=1.1cm,y=.53cm]
+    \draw[->] (-.35,0)--(5.35,0) node[right] {$t$};
+    \draw[->] (0,-.25)--(0,4.9) node[above] {$N(t)$};
+    \foreach \leftend/\rightend/\count in {0/.85/0,.85/1.95/1,1.95/3.25/2,3.25/4.35/3} {
+      \draw[blue,thick] (\leftend,\count)--(\rightend,\count);
+      \fill[blue] (\leftend,\count) circle[radius=1.7pt];
+      \draw[blue,fill=white] (\rightend,\count) circle[radius=1.7pt];
+    }
+    \draw[blue,thick] (4.35,4)--(5.1,4);
+    \fill[blue] (4.35,4) circle[radius=1.7pt];
+    \foreach \t/\k in {.85/1,1.95/2,3.25/3,4.35/4}
+      \draw (\t,-.08)--(\t,-.18) node[below] {$T_{\k}$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{theorem}{Count in a Poisson Process}{poisson-process-count}
+  For a Poisson process of rate $\lambda$, $N(t)$ has the Poisson distribution
+  of Definition~\ref{def:poisson-distribution} with parameter $\lambda t$ for $t>0$.
+\end{theorem}
+
+\begin{proof}
+  \proofheadingbreak
+  \proofgoal{WTS:}{$P(N(t)=k)=e^{-\lambda t}(\lambda t)^k/k!$, $k=0,1,\ldots$}
+  Fix $t>0$ and $k$. Divide $(0,t]$ into $n>k$ equal intervals of length $h=t/n$.
+  Write $P(N(t)=k)=\mathrm I_n+\mathrm{II}_n$, where
+  \begin{align*}
+    \mathrm I_n   & =P(\text{exactly $k$ intervals have one event each and the rest have none}), \\
+    \mathrm{II}_n & =P(N(t)=k\text{ and some interval has at least two events}).
+  \end{align*}
+  By independence and the small-interval probabilities in Definition~\ref{def:poisson-process},
+  \[
+    \mathrm I_n=\binom nk\bigl(\lambda h+o(h)\bigr)^k
+    \bigl(1-\lambda h+o(h)\bigr)^{n-k}
+    \longrightarrow \frac{(\lambda t)^k}{k!}e^{-\lambda t}.
+  \]
+  By the union bound, $\mathrm{II}_n\le n\,o(h)=t\,o(h)/h\to0$.
+  Adding the limits gives the stated probability.
+\end{proof}
+
+The $k$th event has occurred by $t$ exactly when $N(t)\ge k$. Thus, for $k\ge1$ and $t>0$,
+\[
+  P(T_k\le t)=P(N(t)\ge k)=\sum_{j=k}^\infty P(N(t)=j)
+  =1-e^{-\lambda t}\sum_{j=0}^{k-1}\frac{(\lambda t)^j}{j!}.
+\]
+Differentiating gives $f_{T_k}(t)=\lambda^k t^{k-1}e^{-\lambda t}/(k-1)!$,
+the gamma density of Definition~\ref{def:gamma-distribution} with shape $k$ and rate $\lambda$.
+In particular, $T_1\sim\operatorname{Exp}(\lambda)$.
